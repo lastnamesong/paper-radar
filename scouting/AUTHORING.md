@@ -14,11 +14,11 @@
 One run covers the pillars it was asked for and writes **one Korean file per
 pillar**, `scouting/P#/YYYY-MM-DD.md` — the pillar and the run date — plus one
 run file for the run as a whole (§8). The run lands as one commit. There is
-no English twin: titles, arXiv links and `P#/D#` tags stay verbatim (§4-1),
+no English twin: titles, paper links and `P#/D#` tags stay verbatim (§4-1),
 which is what de-duplication across reports keys on.
 
 The reading site publishes the reports by date: every pillar's report of one
-run date on one page, one row per arXiv id (`site/builder/scouting.py`). A
+run date on one page, one row per paper id (`site/builder/scouting.py`). A
 paper several pillars surfaced is one row with each pillar's rank and reading
 side by side. The page orders the rows by score and prints none of them
 (§5-3).
@@ -151,8 +151,13 @@ The policy achieved ✨ great results.     ← emoji in body text, wrong
 Every paper entry must include a direct link. Precedence:
 
 1. arXiv preprint → `[arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)`
-2. DOI / proceedings → `[DOI](https://doi.org/...)`
+2. DOI / proceedings → `[DOI](https://doi.org/...)`, the DOI in lowercase and
+   any parenthesis in it percent-encoded (`%28`, `%29`)
 3. Neither available → `[no public link]`
+
+The **paper id** is the arXiv id, or the DOI where the paper has no preprint.
+De-duplication, the run file and the site all key on it, so a paper with a
+preprint is always linked by its arXiv id.
 
 Links must appear:
 - In the paper header (immediately below the bold title)
@@ -490,7 +495,8 @@ it per dimension.
 Methodology, Real and Reproducibility are scored from **strings the run
 actually received** — the arXiv `<arxiv:comment>` field, the abstract, and
 for a candidate that can surface or near-miss the paper's own text, searched
-through its HTML edition. Each level below names what
+through its HTML edition, or its PubMed Central text for a paper linked by
+DOI. Each level below names what
 the text must say; a score the text does not support is not given, and an
 absent signal is stated as absent. `초록상 미확인` / `확인 필요` is not an
 outcome — the run has already read the text.
@@ -584,7 +590,7 @@ this order assigns the medals and orders the 📋 rows (§5-1). Real and
 Reproducibility count toward the total, so between two equally relevant papers
 the one with more on hardware and an artifact to run ranks first.
 Venue tier comes from the Venue Priority table `context/MASTER.md` §5 owns (the prompt
-carries a copy), read from the arXiv comment field and recorded on the paper header line. Venue
+carries a copy), read from the arXiv comment field — the journal name for a paper linked by DOI — and recorded on the paper header line. Venue
 breaks ties only; it never gates and never overrides the rubric.
 
 ### 5-4. One paper, one judgement of what does not depend on the pillar

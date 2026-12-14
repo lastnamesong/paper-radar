@@ -24,7 +24,7 @@ comment of the file that draws it.
 | `builder/primers.py` | The background cards a comparison opens on (`primer:`) — a drawing and one line each |
 | `builder/glance.py` | The 요약 tab and its checks (G1–G7) |
 | `builder/comparisons.py` | Comparison discovery and validation (`comparison/AUTHORING.md`) |
-| `builder/scouting.py` | Scouting run discovery — each `scouting/P#/<date>.md` and its run file `scouting/runs/<date>.md` read against `scouting/AUTHORING.md` and merged by date into one row per arXiv id |
+| `builder/scouting.py` | Scouting run discovery — each `scouting/P#/<date>.md` and its run file `scouting/runs/<date>.md` read against `scouting/AUTHORING.md` and merged by date into one row per paper id |
 | `builder/charts.py`, `builder/assets/charts.css` | The drawn results chart (`probe-chart`) as inline SVG, and the rules it is drawn with — borrowed by `distinction/render-distinction.py`, never linked by a site page |
 | `builder/pages.py`, `components.py` | Page assembly — the landing list, 같이 읽기 (`c/`), 탐색 (`s/`), 내 서재, the paper page and its tabs, and the mastheads each list page opens on |
 | `builder/decisions.py` | The `context/P*.md` Decision-Log parser behind the `D<n>` tooltips |

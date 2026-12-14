@@ -60,6 +60,7 @@ ALIAS_MAX = 24
 PILLAR_NAMES = {
     "P0": "Wearable Robots, Sensors & Biomechanics",
     "P1": "Tactile Sensing & Dexterous Manipulation",
+    "P2": "Medical Physical AI",
 }
 # What every reader-facing surface prints for an axis — the rail facet and the
 # `연구 분야별` separator. Short enough to sit on one line in a 13.5rem column,
@@ -69,6 +70,7 @@ PILLAR_NAMES = {
 PILLAR_LABELS = {
     "P0": "웨어러블 · 생체역학",
     "P1": "촉각 · 능숙한 조작",
+    "P2": "의료 피지컬 AI",
 }
 if PILLAR_LABELS.keys() != PILLAR_NAMES.keys():
     raise RuntimeError("PILLAR_LABELS and PILLAR_NAMES name different pillars")

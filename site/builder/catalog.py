@@ -299,7 +299,7 @@ def llms_txt(cat: dict, search_api: str = "") -> str:
     lines = [
         "# paper-radar",
         "",
-        "> Korean re-tellings of wearable-robotics and tactile dexterous-manipulation papers, each written from "
+        "> Korean re-tellings of wearable-robotics, tactile dexterous-manipulation and medical physical-AI papers, each written from "
         "the paper's arXiv HTML original, plus comparisons that set two or three "
         "of them against one question. Titles and section glosses are "
         "English; taglines, summaries and bodies are Korean.",

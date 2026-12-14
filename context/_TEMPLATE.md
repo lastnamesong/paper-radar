@@ -26,6 +26,10 @@ sentence that makes a paper P<N>-relevant rather than merely adjacent.>
 **Scouting lens**: <how wide recall runs around the north star — the comparison
 group that gets surfaced and scored rather than rejected.>
 
+**Journal sources**: OpenAlex, PubMed. <Optional — keep the line only for a
+pillar whose field publishes in journals before arXiv; it turns on the scouting
+prompt's third retrieval pass.>
+
 **Anti-topics** (noise filter — excluded unless an unusually strong tie to
 P<N> or a P<N> Decision):
 

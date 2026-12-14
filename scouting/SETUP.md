@@ -34,7 +34,12 @@ Custom** and list one host per line:
 export.arxiv.org
 arxiv.org
 api.semanticscholar.org
+api.openalex.org
+eutils.ncbi.nlm.nih.gov
 ```
+
+The last two serve the pillars whose scope carries a `**Journal sources**`
+line; without them those sources answer 403 and the run goes on with arXiv.
 
 Keep **"Also include default list of common package managers"** checked —
 unchecking it breaks GitHub/registry access.
@@ -56,13 +61,16 @@ Same dialog, under **Environment variables**, `.env` format, no quotes.
 
 ### 2-3. Verify
 
-From a fresh session, both must print `200`:
+From a fresh session, all four must print `200`:
 
 ```bash
 curl -sS -o /dev/null -w "%{http_code}\n" \
   "https://api.semanticscholar.org/graph/v1/author/search?query=Kevin+Black&fields=name"
 curl -sS -o /dev/null -w "%{http_code}\n" \
   "http://export.arxiv.org/api/query?search_query=cat:cs.RO&max_results=1"
+curl -sS -o /dev/null -w "%{http_code}\n" "https://api.openalex.org/works?per-page=1"
+curl -sS -o /dev/null -w "%{http_code}\n" \
+  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=robot&retmax=1"
 ```
 
 The paper-brief fetch must print a section tree, not a TLS error — it goes
@@ -82,7 +90,7 @@ reaches the next run with nothing re-pasted.
 | Form field | Value |
 |---|---|
 | Name | `probe-scout` |
-| Prompt (Instructions) | `Read .claude/prompts/scout.txt and run PART I with pillars: 0 1` — the pillar numbers are the one argument. Model → **Sonnet**; every agent the run dispatches runs on it |
+| Prompt (Instructions) | `Read .claude/prompts/scout.txt and run PART I with pillars: 0 1 2` — the pillar numbers are the one argument. Model → **Sonnet**; every agent the run dispatches runs on it |
 | Repositories | This repo |
 | Environment | The one from §2 |
 | Trigger | A recurring cadence of your choosing (the form takes local time → UTC, min interval 1 h) |

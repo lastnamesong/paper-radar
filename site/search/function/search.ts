@@ -46,6 +46,7 @@ const TERM_LEN = 40;
 const PILLARS: Record<string, string> = {
   P0: "wearable robots and sensors",
   P1: "tactile sensing and dexterous manipulation",
+  P2: "medical physical AI: ultrasound and surgical robots, clinical skill data, safe medical hardware",
 };
 const PILLAR_IDS = Object.keys(PILLARS);
 

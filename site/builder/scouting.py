@@ -3,7 +3,7 @@
 A run writes one report per pillar, for the routine's sake — one context
 file, one window each — and a run file beside them (`scouting/runs/`). The
 site's unit is the run instead: one page per date that puts every pillar's
-surfaced papers on one list, one row per arXiv id, so a paper four pillars
+surfaced papers on one list, one row per paper id, so a paper four pillars
 flagged reads as one paper flagged four times rather than as four papers. The
 run file says which pillars failed and names each paper; a date with no run file publishes the pillars it has and marks
 the rest as missing.
@@ -42,7 +42,8 @@ GROUPS = (
 )
 
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_ID = re.compile(r"arxiv\.org/abs/(\d{4}\.\d{4,5})")
+# A paper's id: its arXiv id, or its DOI where it has no preprint (AUTHORING §3).
+_ID = re.compile(r"(?:arxiv\.org/abs/|doi\.org/)(\d{4}\.\d{4,5}|10\.\d{4,9}/[^\s)|]+)")
 _LINK_LINE = re.compile(r"^\[(?:arXiv:[^\]]+|DOI)\]\(https?://[^)]+\)\s*·")
 _TITLE = re.compile(r"^\*\*(.+?)\*\*\s*$")
 _COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -124,7 +125,7 @@ class Report:
 
 @dataclass
 class Paper:
-    """One arXiv id across every pillar that surfaced it on one date."""
+    """One paper id across every pillar that surfaced it on one date."""
     paper_id: str
     picks: list[Pick]
 
@@ -179,7 +180,7 @@ class RunFile:
     """`scouting/runs/<date>.md` — the pillars that failed and each paper's
     alias (AUTHORING §8)."""
     failed: dict[str, str]
-    aliases: dict[str, str]       # arXiv id -> the alias every report of the run uses
+    aliases: dict[str, str]       # paper id -> the alias every report of the run uses
 
 
 @dataclass
@@ -294,7 +295,7 @@ def parse(path: Path, pillar: str, problems: list[str]) -> Report:
             at = next((i for i, l in enumerate(lines) if _LINK_LINE.match(l.strip())), None)
             ident = _ID.search(lines[at]) if at is not None else None
             if ident is None:
-                problems.append(f"{report.source}: {header} carries no arXiv link line")
+                problems.append(f"{report.source}: {header} carries no arXiv or DOI link line")
                 continue
             title = next((t.group(1) for l in lines[:at]
                           if (t := _TITLE.match(l.strip()))), "")

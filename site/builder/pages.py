@@ -334,7 +334,7 @@ def landing_page(papers: list[Paper], katex=None, search_api: str = "",
     return c.page(
         title="paper-radar",
         here="papers",
-        description=f"웨어러블 로보틱스와 촉각 정밀 조작 논문 {len(ordered)}편을 원문에서 다시 쓴 한글 판",
+        description=f"웨어러블 로보틱스, 촉각 정밀 조작, 의료 피지컬 AI 논문 {len(ordered)}편을 원문에서 다시 쓴 한글 판",
         body=body,
         depth=0,
         # `semantic.js` ships only when the build is handed an endpoint, so a
@@ -1535,14 +1535,21 @@ def _scout_name(paper) -> str:
     return f'<b class="sc-cn">{c.esc(alias)}</b>'
 
 
+def _paper_url(paper_id: str) -> str:
+    host = "doi.org" if paper_id.startswith("10.") else "arxiv.org/abs"
+    return f"https://{host}/{c.esc(paper_id)}"
+
+
 def _scout_rail(paper_id: str) -> str:
     """The paper's arXiv id in front of the row, linking its abstract, open
     without opening the row. The arXiv page is the one door: its own links
     reach the HTML edition and the PDF. A column of ids down the list also
-    reads against a report or a run file by eye."""
+    reads against a report or a run file by eye. A DOI is too long for the
+    column, so it prints as the word and carries itself in the tooltip."""
     pid = c.esc(paper_id)
-    return (f'<span class="sc-rail"><a class="sc-id" href="https://arxiv.org/abs/{pid}" '
-            f'target="_blank" rel="noopener" title="arXiv 초록">{pid}'
+    label, title = ("DOI", pid) if paper_id.startswith("10.") else (pid, "arXiv 초록")
+    return (f'<span class="sc-rail"><a class="sc-id" href="{_paper_url(paper_id)}" '
+            f'target="_blank" rel="noopener" title="{title}">{label}'
             f'<span aria-hidden="true">↗</span></a></span>')
 
 
@@ -1719,7 +1726,7 @@ def scouting_run_page(run, runs: list, decisions: dict, papers_by_id: dict,
     near_html = ""
     if near:
         rows = "".join(
-            f'<tr><td><a href="https://arxiv.org/abs/{c.esc(n.paper_id)}" target="_blank" '
+            f'<tr><td><a href="{_paper_url(n.paper_id)}" target="_blank" '
             f'rel="noopener"><b>{c.esc(n.alias)}</b></a></td>'
             f'<td>{c.chip(n.pillar, "pillar", data={"p": n.pillar})}</td>'
             f'<td>{_scout_md(n.condition, decisions, inline=True)}</td></tr>'

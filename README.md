@@ -12,19 +12,21 @@
 
 ![P0](https://img.shields.io/badge/P0-wearables_%26_biomechanics-2E8B7A?style=flat-square)
 ![P1](https://img.shields.io/badge/P1-tactile_%26_dexterous_manipulation-7A5CC2?style=flat-square)
+![P2](https://img.shields.io/badge/P2-medical_physical_AI-C2785C?style=flat-square)
 ![Scouting](https://img.shields.io/badge/scouting-Wed_%26_Sat_07%3A00_KST-555?style=flat-square)
 ![Language](https://img.shields.io/badge/reports-한국어-555?style=flat-square)
 
 </div>
 
 <details open>
-<summary><b>What this is</b> — a research tool for wearable robotics and tactile dexterous manipulation</summary>
+<summary><b>What this is</b> — a research tool for wearable robotics, tactile dexterous manipulation and medical physical AI</summary>
 <br>
 
-**paper-radar** is the literature radar for one research program: how a body
-or a hand senses contact and acts on it. Every Wednesday and Saturday morning a scheduled
+**paper-radar** is the literature radar for one research program: how a body,
+a hand or a medical robot senses contact and acts on it. Every Wednesday and Saturday morning a scheduled
 [Claude Code](https://claude.com/claude-code) routine sweeps arXiv and
-Semantic Scholar for the last two weeks of papers, scores them against the
+Semantic Scholar — plus OpenAlex and PubMed for medicine — for the last two
+weeks of papers, scores them against the
 open decisions in `context/`, and commits one Korean report per research area. The
 [reading site](https://lastnamesong.github.io/paper-radar/) publishes them.
 
@@ -32,8 +34,9 @@ open decisions in `context/`, and commits one Korean report per research area. T
 |---|---|
 | **P0** — Wearable Robots, Sensors & Biomechanics | Exoskeletons and exosuits, assistance control, wearable sensing (IMU, EMG, insole pressure, e-skin), intent and gait estimation, human biomechanics (joint kinetics, musculoskeletal modelling, metabolic cost) |
 | **P1** — Tactile Sensing & Dexterous Manipulation | Vision-based, array and e-skin tactile sensors, vision-tactile-language-action (VTLA) policies, multi-fingered in-hand manipulation |
+| **P2** — Medical Physical AI | Learned ultrasound and surgical robots, capture of clinical skill with handheld or worn devices and open datasets, safe and robust sensing and actuation for patient contact |
 
-The reports land in `scouting/P0/` and `scouting/P1/`; the papers worth a full
+The reports land in `scouting/P0/`, `scouting/P1/` and `scouting/P2/`; the papers worth a full
 read become rewrites in `analysis/`.
 
 </details>
@@ -86,5 +89,5 @@ holds one research area's decision log, tracked literature and anti-topics.
 
 ---
 
-Derived from [jonghochoi/probe](https://github.com/jonghochoi/probe) (MIT License, Copyright (c) 2026 jonghochoi). Research areas, context and terminology are adapted to wearable robotics, biomechanics and tactile dexterous manipulation.
+Derived from [jonghochoi/probe](https://github.com/jonghochoi/probe) (MIT License, Copyright (c) 2026 jonghochoi). Research areas, context and terminology are adapted to wearable robotics, biomechanics, tactile dexterous manipulation and medical physical AI.
 Maintained by [Eunseok Song](https://www.linkedin.com/in/eunseok-song/).

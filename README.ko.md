@@ -12,19 +12,20 @@
 
 ![P0](https://img.shields.io/badge/P0-wearables_%26_biomechanics-2E8B7A?style=flat-square)
 ![P1](https://img.shields.io/badge/P1-tactile_%26_dexterous_manipulation-7A5CC2?style=flat-square)
+![P2](https://img.shields.io/badge/P2-medical_physical_AI-C2785C?style=flat-square)
 ![Scouting](https://img.shields.io/badge/scouting-Wed_%26_Sat_07%3A00_KST-555?style=flat-square)
 ![Language](https://img.shields.io/badge/reports-한국어-555?style=flat-square)
 
 </div>
 
 <details open>
-<summary><b>무엇인가</b> — 웨어러블 로보틱스와 촉각 정밀 조작 연구를 위한 도구</summary>
+<summary><b>무엇인가</b> — 웨어러블 로보틱스, 촉각 정밀 조작, 의료 피지컬 AI 연구를 위한 도구</summary>
 <br>
 
-**paper-radar**는 하나의 연구 주제, 즉 몸과 손이 접촉을 어떻게 감지하고 그에
+**paper-radar**는 하나의 연구 주제, 즉 몸과 손, 의료 로봇이 접촉을 어떻게 감지하고 그에
 따라 움직이는가를 위한 논문 레이더입니다. 매주 수요일과 토요일 아침에 예약된
 [Claude Code](https://claude.com/claude-code) 루틴이 arXiv와 Semantic
-Scholar에서 최근 2주의 논문을 훑고, `context/`에 적힌 열린 결정들을 기준으로
+Scholar(의료 분야는 OpenAlex와 PubMed까지)에서 최근 2주의 논문을 훑고, `context/`에 적힌 열린 결정들을 기준으로
 점수를 매긴 뒤, 연구 분야마다 한국어 리포트를 하나씩 커밋합니다.
 [읽기 사이트](https://lastnamesong.github.io/paper-radar/)가 이를 게시합니다.
 
@@ -32,8 +33,9 @@ Scholar에서 최근 2주의 논문을 훑고, `context/`에 적힌 열린 결�
 |---|---|
 | **P0** — Wearable Robots, Sensors & Biomechanics | 외골격·엑소슈트, 보조력 제어, 웨어러블 센싱(IMU, EMG, 인솔 압력, e-skin), 의도·보행 추정, 인체 생체역학(관절 동역학, 근골격 모델링, 대사 비용) |
 | **P1** — Tactile Sensing & Dexterous Manipulation | 비전 기반·어레이·e-skin 촉각 센서, vision-tactile-language-action(VTLA) 정책, 다지 손의 in-hand 조작 |
+| **P2** — Medical Physical AI | 학습 기반 초음파·수술 로봇, 손잡이형·착용형 장치와 공개 데이터셋을 통한 의료진 술기 수집, 환자 접촉을 위한 안전하고 강건한 센서·구동 |
 
-리포트는 `scouting/P0/`와 `scouting/P1/`에 쌓이고, 끝까지 읽을 가치가 있는
+리포트는 `scouting/P0/`, `scouting/P1/`, `scouting/P2/`에 쌓이고, 끝까지 읽을 가치가 있는
 논문은 `analysis/`의 리라이트가 됩니다.
 
 </details>
@@ -86,5 +88,5 @@ Scholar에서 최근 2주의 논문을 훑고, `context/`에 적힌 열린 결�
 
 ---
 
-[jonghochoi/probe](https://github.com/jonghochoi/probe)(MIT License, Copyright (c) 2026 jonghochoi)에서 파생했습니다. 연구 분야, 맥락, 용어를 웨어러블 로보틱스와 촉각 정밀 조작에 맞게 바꿨습니다.
+[jonghochoi/probe](https://github.com/jonghochoi/probe)(MIT License, Copyright (c) 2026 jonghochoi)에서 파생했습니다. 연구 분야, 맥락, 용어를 웨어러블 로보틱스, 촉각 정밀 조작, 의료 피지컬 AI에 맞게 바꿨습니다.
 관리: [Eunseok Song](https://www.linkedin.com/in/eunseok-song/).

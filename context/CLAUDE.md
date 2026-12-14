@@ -1,7 +1,7 @@
 # context/CLAUDE.md
 
 Rules for the human-owned research context. `context/MASTER.md` is the global
-anchor; `context/P{0..1}.md` are the pillars a run actually reads. Repo-wide
+anchor; `context/P{0..2}.md` are the pillars a run actually reads. Repo-wide
 rules — commits, contributor-doc style, the local checks — are in the root
 `CLAUDE.md`.
 
@@ -16,7 +16,7 @@ input, and are edited like any other doc.
 Ownership inside the folder is just as fixed. The Decision Log, Tracked
 Literature and Anti-topics are **owned by the relevant `P#.md`**;
 `MASTER.md` holds only what crosses pillars — Identity, Purpose, Long-term
-Context, the P0–P1 overview, Venue, Cross-pollination. Edit the
+Context, the P0–P2 overview, Venue, Cross-pollination. Edit the
 `P#.md` for pillar content and `MASTER.md` only for global content; the same
 fact in both is one of them going stale.
 
@@ -55,6 +55,7 @@ The allocation, which the lint reads back off these files:
 |---|---|
 | P0. Wearable Robots, Sensors & Biomechanics | D3WA, D6KM, D9BP |
 | P1. Tactile Sensing & Dexterous Manipulation | D4TM, D7VT |
+| P2. Medical Physical AI | D2WW, D1FL, D8HN |
 
 ## When adding a new pillar (P5+)
 

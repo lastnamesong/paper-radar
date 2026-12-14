@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-PROBE is a research-scouting agent for wearable robotics and tactile dexterous manipulation. A human owns
+PROBE is a research-scouting agent for wearable robotics, tactile
+dexterous manipulation and medical physical AI. A human owns
 the research context in `context/`; agent tracks read it and write
 decision-grade Korean output — a scheduled scouting routine into `scouting/`,
 and on demand `/analyze` and `/compare` into `analysis/` and `comparison/`,
@@ -34,7 +35,7 @@ file the row points at.
 | `README.md` | human | Project front door — motivation, the pipeline, which track to run for what |
 | `README.ko.md` | human | The Korean twin of `README.md`, section for section |
 | `context/MASTER.md` | human | Global anchor — cross-cutting content only |
-| `context/P{0..1}.md` | human | One per pillar — its Decision Log, Tracked Literature and Anti-topics. A run reads one |
+| `context/P{0..2}.md` | human | One per pillar — its Decision Log, Tracked Literature and Anti-topics. A run reads one |
 | `context/_TEMPLATE.md` | human | The skeleton a new pillar is copied from — the pillar section spine |
 | `context/CLAUDE.md` | human | Rules for `context/` — the read-only boundary, the Decision-Log entry format, adding a pillar |
 | `scouting/` | agent | One run per date — a report per pillar, `P#/YYYY-MM-DD.md`, and the run file `runs/YYYY-MM-DD.md`, filling `scouting/templates/` — the site merges a run into one page |

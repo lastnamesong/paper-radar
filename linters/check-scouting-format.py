@@ -139,7 +139,8 @@ def _label_ok(repro: int, label: str | None) -> bool:
 _SCORES = ("R", "N", "M", "Real", "Repro")
 _PAPER_DIMENSIONS = ("M", "Real", "Repro")
 _CARRY_WINDOW_DAYS = 56
-_ARXIV_ID = re.compile(r"arxiv\.org/abs/(\d{4}\.\d{4,5})")
+# A paper's id: its arXiv id, or its DOI where it has no preprint (AUTHORING §3).
+_PAPER_ID = re.compile(r"(?:arxiv\.org/abs/|doi\.org/)(\d{4}\.\d{4,5}|10\.\d{4,9}/[^\s)|]+)")
 
 # A paper header after `논문 N`: nothing for a medal, the 🌱 tag for the pick.
 _MEDAL_HEADER = re.compile(r"^\S+ 논문 \d+$")
@@ -638,7 +639,7 @@ def _row_scores(cells: list[str]) -> dict[str, int] | None:
 
 
 def _scored(sections, near: bool = True) -> list[tuple[int, str, dict[str, int]]]:
-    """(lineno, arXiv id, scores) for every score line and 📋 row, and with
+    """(lineno, paper id, scores) for every score line and 📋 row, and with
     `near` every 🔍 row — a 🔍 row is checked against its own run's 📐, but is
     no source for a later run (AUTHORING §5-4)."""
     out: list[tuple[int, str, dict[str, int]]] = []
@@ -648,7 +649,7 @@ def _scored(sections, near: bool = True) -> list[tuple[int, str, dict[str, int]]
             for offset, line in enumerate(body, start=start + 1):
                 s = line.strip()
                 if pid is None:
-                    if _PAPER_LINK_LINE.match(s) and (m := _ARXIV_ID.search(s)):
+                    if _PAPER_LINK_LINE.match(s) and (m := _PAPER_ID.search(s)):
                         pid = m.group(1)
                     continue
                 if (m := _SCORE_LINE.match(s)):
@@ -656,10 +657,10 @@ def _scored(sections, near: bool = True) -> list[tuple[int, str, dict[str, int]]
                     break
         elif emoji == "📋" or (near and emoji == "🔍"):
             for offset, cells in _table_rows(body, start):
-                link = next((c for c in cells if _ARXIV_ID.search(c)), None)
+                link = next((c for c in cells if _PAPER_ID.search(c)), None)
                 dims = _row_scores(cells)
                 if link and dims:
-                    out.append((offset, _ARXIV_ID.search(link).group(1), dims))
+                    out.append((offset, _PAPER_ID.search(link).group(1), dims))
     return out
 
 
@@ -756,10 +757,10 @@ def _judged(lines: list[str]) -> dict[str, tuple[int, dict[str, int]]]:
         if emoji != "📐":
             continue
         for offset, cells in _table_rows(body, start):
-            link = next((c for c in cells if _ARXIV_ID.search(c)), None)
+            link = next((c for c in cells if _PAPER_ID.search(c)), None)
             digits = [c for c in cells if re.fullmatch(r"[0-3]", c)]
             if link and len(digits) >= 3:
-                out[_ARXIV_ID.search(link).group(1)] = (
+                out[_PAPER_ID.search(link).group(1)] = (
                     offset, dict(zip(_PAPER_DIMENSIONS, map(int, digits[:3]))))
     return out
 

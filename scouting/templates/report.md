@@ -1,7 +1,7 @@
 # Probe 스카우트 리포트 — YYYY-MM-DD · Pillar P#
 
 <!-- Exactly these two lines — AUTHORING §6. -->
-**Papers scanned:** <citation-graph N편> + <keyword sweep M편(14일 K편)>
+**Papers scanned:** <citation-graph N편> + <keyword sweep M편(14일 K편)> [+ <journal sweep L편>]
 **Papers surfaced (게이트 통과):** <count>
 
 ---
@@ -25,7 +25,7 @@
      the rest go to 📋 (§5-1). -->
 
 **<Paper Title>**
-[arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX) · <authors> · <venue tier, or arXiv preprint> · source: <citation-graph | keyword-sweep> · <코드 공개 | 코드 공개 예정 — none at Repro0>
+[arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX) · <authors> · <venue tier, or arXiv preprint> · source: <citation-graph | keyword-sweep | journal-sweep> · <코드 공개 | 코드 공개 예정 — none at Repro0>
 
 **점수 <total>/15** · R<0–3> · N<0–3> · M<0–3> · Real<0–3> · Repro<0–3> — <arXiv comment "…" | 초록 "…" | P# YYYY-MM-DD 판정 유지>
 

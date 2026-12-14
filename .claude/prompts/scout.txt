@@ -145,7 +145,7 @@ SOURCES — three, read-only, with DIFFERENT jobs. Do not collapse them.
 
 2. **`scouting/P<n>/*.md` — this pillar's recent reports**, at two depths:
      · DE-DUPLICATION — the last ~8 weeks, ids only:
-         `grep -ho 'arxiv.org/abs/[0-9.]*' scouting/P<n>/*.md | sort -u`
+         `grep -hoE 'arxiv\.org/abs/[0-9.]+|doi\.org/10\.[^ )|]+' scouting/P<n>/*.md | sort -u`
        bounded to the files inside the window. Pass 1 reaches 8 weeks back,
        so a shorter window lets a surfaced paper return as "new".
      · The 🔄 section — the last ~2 weeks, read in full. Every claim it
@@ -157,7 +157,7 @@ SOURCES — three, read-only, with DIFFERENT jobs. Do not collapse them.
 PHASE SCOUT
 
 1. READ the three sources and `scouting/AUTHORING.md` end to end.
-2. RETRIEVE — the two passes under RETRIEVAL below. Each drops a candidate
+2. RETRIEVE — the passes under RETRIEVAL below. Each drops a candidate
    whose id is in `analysis/`, in Tracked Literature, or in the ~8-week id
    list; the Anti-topics filter what survives, except that the 🌱
    proposal is never dropped for being in the slot's field (AUTHORING §5-6).
@@ -180,8 +180,9 @@ PHASE SCOUT
        "dropped": [ { "reason": "<dedup | anti-topic rule | R/N short>",
                       "count": <n> } ],
        "candidates": [ { "id", "title", "authors",
-                         "venue": "<the comment's acceptance venue, else arXiv preprint>",
-                         "source": "citation-graph | keyword-sweep",
+                         "venue": "<the comment's acceptance venue, else arXiv preprint; the journal for a DOI id>",
+                         "source": "citation-graph | keyword-sweep | journal-sweep",
+                         "pmcid": "<digits, a DOI id with PMC full text only>",
                          "pick": <true for the 🌱 proposal>,
                          "R", "N",
                          "why_R": "<D#: the quoted words, AUTHORING §5-6>",
@@ -207,7 +208,8 @@ PHASE WRITE
      cd site && python3 -m builder.arxiv <id>          # the section tree
      cd site && python3 -m builder.arxiv <id> --section <intro anchor>
    The introduction is usually `S1`; read the tree rather than assume it.
-   On `Unavailable` the paper has no HTML edition: brief it from the
+   A DOI id has no arXiv edition, so skip both calls. There, and on
+   `Unavailable`, the paper has no HTML edition: brief it from the
    abstract and open (d) with the line AUTHORING §2-2 gives for that case.
 3. LINT
      python3 linters/check-scouting-format.py scouting/P<n>/<run date>.md
@@ -228,7 +230,7 @@ every report of the run prints the same three (AUTHORING §5-4). You never
 score Relevance or Novelty, and you never commit.
 
 1. READ AUTHORING §5 in full, then every `$RUN/P*.candidates.json`. One
-   paper is one arXiv id, however many pillars kept it.
+   paper is one id — arXiv id or DOI — however many pillars kept it.
 2. KEEP what an earlier report decided — for each id,
      `grep -n '<id>' scouting/P*/*.md`
    over the reports dated within ~8 weeks before the run date. AUTHORING
@@ -242,7 +244,11 @@ score Relevance or Novelty, and you never commit.
    paper, before scoring:
      cd site && python3 -m builder.arxiv <id> --grep '(?i)github|\bcode\b|release|real[- ](world|robot)|hardware|success rate|baseline|ablat' | head -60; sleep 3
    Each hit prints with its section; a score it supports quotes it as
-   `§<n> "…"`. On `Unavailable` the abstract and comment are all there is. A
+   `§<n> "…"`. For a DOI id with a `pmcid`, search its PubMed Central text
+   instead and quote it as `본문 "…"`:
+     curl --fail -sS "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=<pmcid>&retmode=xml" | sed 's/<[^>]*>/ /g' | grep -oiE '.{0,120}(github|release|real[- ](world|robot)|hardware|success rate|baseline|ablat|phantom|in vivo|cadaver).{0,120}' | head -60; sleep 1
+   On `Unavailable`, and for a DOI id with no `pmcid`, the abstract and
+   comment are all there is. A
    level the text does not reach is not given; an absent signal scores 0
    and says so.
 4. LEAVE `$RUN/judged.json`:
@@ -267,12 +273,16 @@ Endpoints:
 - Semantic Scholar Graph: `https://api.semanticscholar.org/graph/v1`
   Send `-H "x-api-key: $SEMANTIC_SCHOLAR_API_KEY"` when the variable is set;
   omit the header when it is empty — the API still works, rate-limited.
-- Sleep ~3 s between calls to either API, inside the same Bash call as
+- OpenAlex: `https://api.openalex.org/works` and PubMed E-utilities:
+  `https://eutils.ncbi.nlm.nih.gov/entrez/eutils` — pass 3 only, no key. Never
+  send an email or a name in a parameter or header.
+- Sleep ~3 s between calls to any API, inside the same Bash call as
   the curl — a standalone foreground sleep may be blocked.
 - On HTTP 429 or 5xx, wait and retry up to 3 times with backoff. Always
   pass `--fail --silent --show-error` and inspect the HTTP status.
 
-TWO PASSES, ranked by signal — 1 above 2:
+THREE PASSES, ranked by signal — 1 above 2 above 3. Pass 3 runs only for a
+pillar whose `## 1. Scope` carries a `**Journal sources**` line:
 
 1. **Citation-Graph Expansion** — the pinned papers are every paper in
    `## 3. Tracked Literature`: the §3-1 corpus rewrites, whose arXiv id is
@@ -290,11 +300,31 @@ TWO PASSES, ranked by signal — 1 above 2:
    with no category filter — e.g.:
      curl --fail -sS "https://export.arxiv.org/api/query?search_query=%28cat:cs.RO+OR+cat:cs.LG%29+AND+<keywords>&sortBy=submittedDate&sortOrder=descending&max_results=80"; sleep 3
    Keep entries whose `<published>` is within the last 14 days, then filter
-   against the Anti-topics. This is the noisiest source; weight it lowest.
+   against the Anti-topics. This is a noisy source; weight it below pass 1.
+3. **Journal Sweep** — the papers that reach a journal and never arXiv. Two
+   to four queries per source, worded from `## 1. Scope` and its active
+   Decisions, phrases quoted, over the last 14 days:
+     curl --fail -sS -G "https://api.openalex.org/works" --data-urlencode 'filter=title_and_abstract.search:"robotic ultrasound",type:article,from_publication_date:<run date - 14>,to_publication_date:<run date>' --data-urlencode 'per-page=50' --data-urlencode 'select=doi,title,publication_date,authorships,primary_location,locations,ids,abstract_inverted_index' | jq '.results[] | {doi, title, publication_date, venue: .primary_location.source.display_name, authors: [.authorships[:5][].author.display_name], links: [.locations[].landing_page_url], abstract: ([(.abstract_inverted_index // {}) | to_entries[] | .key as $w | .value[] | {p: ., w: $w}] | sort_by(.p) | map(.w) | join(" "))}'; sleep 3
+     curl --fail -sS -G "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi" --data-urlencode 'db=pubmed' --data-urlencode 'term=<query with [tiab] tags>' --data-urlencode 'datetype=edat' --data-urlencode 'reldate=14' --data-urlencode 'retmode=json' --data-urlencode 'retmax=50'; sleep 3
+     curl --fail -sS "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<pmid,pmid,…>&retmode=xml"; sleep 3
+   The efetch record carries title, abstract, authors, journal, DOI and, when
+   the full text is open, the PMC id. Then, for each survivor of the
+   Anti-topics:
+     · RESOLVE the id — a preprint wins. An `arxiv.org` link among the
+       record's locations, or an arXiv `search_query=ti:"<title>"` that
+       returns the same title, makes the arXiv id the paper's id, and it is
+       de-duplicated and scored as an arXiv paper. Otherwise the id is the
+       DOI, lowercase (AUTHORING §3). No DOI: drop it.
+     · KEEP the abstract verbatim, the journal name as `venue`, an empty
+       `comment`, and the PMC id's digits as `pmcid` — from the record's own
+       `PubmedData` ids, never its reference list, or from a
+       `pmc.ncbi.nlm.nih.gov/articles/PMC…` location. OpenAlex leaves some
+       publishers' abstracts empty: look those up in PubMed by
+       `term=<doi>[doi]`, and drop the paper, counted, when that has none.
 
-THE PAPER'S OWN TEXT. For every candidate that reaches scoring, fetch its
-arXiv record once per run — through the shared cache, so a paper two pillars
-keep is fetched once:
+THE PAPER'S OWN TEXT. For every candidate with an arXiv id that reaches
+scoring, fetch its arXiv record once per run — through the shared cache, so
+a paper two pillars keep is fetched once:
 
   RUN=<run directory>; f="$RUN/arxiv/<id>.xml"
   [ -s "$f" ] || { curl --fail -sS "https://export.arxiv.org/api/query?id_list=<id>" -o "$f"; sleep 3; }
@@ -323,11 +353,13 @@ SHARED — VENUE PRIORITY AND CROSS-POLLINATION
 ════════════════════════════════════════════════════════════════════════
 
 VENUE PRIORITY — the tier AUTHORING §5-3 breaks ties on, from the arXiv
-comment field, recorded on the paper header line:
+comment field, or the journal name for a DOI id, recorded on the paper
+header line:
 
   Tier 1  Science Robotics, Nature Machine Intelligence, CoRL, RSS
   Tier 2  T-RO, TNSRE, ICRA, IROS
-  Tier 3  RA-L, Sensors/Soft Robotics journals (archival weight)
+  Tier 3  RA-L, T-MRB, IJCARS, Sensors/Soft Robotics and other peer-reviewed
+          journals (archival weight)
   Tier 4  arXiv raw (cs.RO, cs.LG, eess.SP) — noisiest, lowest default weight
 
 A paper with no acceptance statement is `arXiv preprint` (Tier 4).
@@ -353,8 +385,8 @@ The rows of AUTHORING §9 that nothing parses. The pillar agent answers them
 for its report before returning; the master for the run file before
 committing.
 
-  - Does every arXiv link resolve, and did every id come from a response you
-    actually received? (a fabricated id is the one unrecoverable failure)
+  - Does every arXiv and DOI link resolve, and did every id come from a
+    response you actually received? (a fabricated id is the one unrecoverable failure)
   - Is every surfaced paper absent from `analysis/`, from Tracked Literature
     and from the pillar's last ~8 weeks of reports?
   - Is every paper that clears the gate surfaced, none parked in 🔍
