@@ -52,7 +52,8 @@ _RETIRED_CODE = re.compile(r"(?<![A-Za-z0-9_])(D\d[A-Z]{2}|D\d{1,2})(?![A-Za-z0-
 
 # A live decision id is `D<digit><two capitals>`. The numeric form (`D17`) is
 # valid only for a retired id; any other numeric id is a malformed citation.
-_OLD_FORM = re.compile(r"(?<![A-Za-z0-9_])(D\d{1,2})(?![A-Za-z0-9])")
+# `-` in the lookbehind: `SageVLA-D0` is a paper name, not a citation.
+_OLD_FORM = re.compile(r"(?<![A-Za-z0-9_-])(D\d{1,2})(?![A-Za-z0-9])")
 
 _HEADING = re.compile(r"^####\s*\[(D\d[A-Z]{2})\]", re.MULTILINE)
 _PILLAR_FILE = re.compile(r"^P(\d)\.md$")
